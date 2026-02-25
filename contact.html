@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Leven6 - Contact Us. Creative Marketing Agency in Colombo, Sri Lanka.">
+    <title>Leven6 | Contact Us</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Anton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+    <style>
+        /* ── Contact Page Specific ── */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-info-block {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .contact-info-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: rgba(198, 167, 94, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+        }
+
+        .contact-info-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .contact-info-item p,
+        .contact-info-item a {
+            color: var(--grey-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info-item a:hover {
+            color: var(--gold);
+        }
+
+        .contact-form-block {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(198, 167, 94, 0.2);
+            border-radius: 20px;
+            padding: 50px;
+        }
+
+        .contact-form-block h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .contact-form-block .form-subtitle {
+            color: var(--grey-light);
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.02em;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(198, 167, 94, 0.2);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.25);
+        }
+
+        .form-group select option {
+            background: #111;
+            color: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(198, 167, 94, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 3px;
+            accent-color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .checkbox-group label {
+            color: var(--grey-light);
+            font-size: 0.83rem;
+            line-height: 1.6;
+            cursor: pointer;
+        }
+
+        /* Success state */
+        .form-success-state {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .form-success-state.show {
+            display: block;
+        }
+
+        .success-checkmark {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gold), #a88a45);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 1.8rem;
+            color: #000;
+        }
+
+        .form-success-state h4 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .form-success-state p {
+            color: var(--grey-light);
+            line-height: 1.8;
+            font-size: 0.95rem;
+            max-width: 380px;
+            margin: 0 auto 28px;
+        }
+
+        /* Submit btn */
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--gold), #a88a45);
+            border: none;
+            border-radius: 10px;
+            color: var(--primary-black);
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.88;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* FAQ section */
+        .faq-block {
+            margin-top: 60px;
+            padding-top: 50px;
+            border-top: 1px solid rgba(198, 167, 94, 0.15);
+        }
+
+        .faq-item {
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(198, 167, 94, 0.1);
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .faq-item p {
+            color: var(--grey-light);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 968px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-block {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <img src="leven 6 Bg.png" alt="Leven6 Studio Logo">
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                    <li><a href="team.html">Team</a></li>
+                </ul>
+
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <span class="page-label">Get In Touch</span>
+        <h1 class="page-title">Contact Us</h1>
+        <p class="page-subtitle">Have a project in mind? We'd love to hear from you. Send us a message and we'll get back to you within 24 hours.</p>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-wrapper">
+
+                <!-- LEFT — Info -->
+                <div>
+                    <span class="section-label">Reach Out</span>
+                    <h2 class="section-title" style="margin-bottom: 16px;">Let's Start a <span style="color: var(--gold);">Conversation</span></h2>
+                    <p style="color: var(--grey-light); line-height: 1.8; margin-bottom: 50px; font-size: 1rem;">
+                        Whether you're looking to grow your brand, launch a campaign, or need a creative partner — we're here for it. Tell us what you need and we'll make it happen.
+                    </p>
+
+                    <div class="contact-info-block">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Location</h4>
+                                <p>Colombo, Sri Lanka</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.18 2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.72 6.72l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Phone</h4>
+                                <a href="tel:+94771234567">+94 77 123 4567</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:hello@leven6.com">hello@leven6.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                                    <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Working Hours</h4>
+                                <p>Mon – Fri: 9am – 6pm<br>Saturday: 10am – 4pm</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="faq-block">
+                        <span class="section-label">Quick FAQ</span>
+                        <div class="faq-item">
+                            <h4>What industries do you work with?</h4>
+                            <p>We specialise in restaurants, local brands, retail, and lifestyle businesses — but we work with any brand that wants to grow.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>How long does a project take?</h4>
+                            <p>Most projects take 2–4 weeks from brief to delivery. Rush timelines are available on request.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>Do you offer monthly retainers?</h4>
+                            <p>Yes — check our Pricing page for our monthly package options including content, strategy, and management.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT — Form -->
+                <div class="contact-form-block">
+                    <h3>Send Us a Message</h3>
+                    <p class="form-subtitle">Fill in the form below and we'll get back to you within 24 hours.</p>
+
+                    <!-- The Form -->
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cName">Full Name *</label>
+                                <input type="text" id="cName" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cEmail">Email Address *</label>
+                                <input type="email" id="cEmail" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cPhone">Phone Number (Optional)</label>
+                            <input type="tel" id="cPhone" placeholder="+94 77 000 0000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cSubject">Subject</label>
+                            <select id="cSubject">
+                                <option value="">Select a topic</option>
+                                <option>Brand Strategy</option>
+                                <option>Content Creation</option>
+                                <option>Social Media Management</option>
+                                <option>Creative Design</option>
+                                <option>Pricing Enquiry</option>
+                                <option>Partnership</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cMessage">Message *</label>
+                            <textarea id="cMessage" rows="5" placeholder="Tell us about your project or enquiry..." required></textarea>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="cConsent" required>
+                            <label for="cConsent">I agree to be contacted by Leven6 regarding my enquiry. We respect your privacy and will never share your information.</label>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            Send Message
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </button>
+                    </form>
+
+                    <!-- Success State (hidden until form submitted) -->
+                    <div class="form-success-state" id="formSuccess">
+                        <div class="success-checkmark">✓</div>
+                        <h4>Message Sent!</h4>
+                        <p>Thank you for reaching out to Leven6. Our team will respond within 24 hours with the care your enquiry deserves.</p>
+                        <a href="index.html" class="btn btn-primary">Back to Home</a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 class="footer-logo">LEVEN6</h3>
+                    <p>Creative marketing agency helping brands build presence and create impact.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="work.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html#strategy">Strategy & Planning</a></li>
+                        <li><a href="services.html#content">Content Creation</a></li>
+                        <li><a href="services.html#design">Creative Design</a></li>
+                        <li><a href="services.html#growth">Growth Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="mailto:hello@leven6.com">hello@leven6.com</a></li>
+                        <li><a href="tel:+94771234567">+94 77 123 4567</a></li>
+                        <li>Colombo, Sri Lanka</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M10 0C7.284 0 6.944.012 5.877.06 4.813.11 4.087.278 3.45.525a4.902 4.902 0 00-1.772 1.153A4.902 4.902 0 00.525 3.45C.278 4.087.109 4.813.06 5.877.012 6.944 0 7.284 0 10s.012 3.056.06 4.123c.05 1.064.218 1.79.465 2.427a4.902 4.902 0 001.153 1.772 4.902 4.902 0 001.772 1.153c.637.247 1.363.416 2.427.465C6.944 19.988 7.284 20 10 20s3.056-.012 4.123-.06c1.064-.05 1.79-.218 2.427-.465a4.902 4.902 0 001.772-1.153 4.902 4.902 0 001.153-1.772c.247-.637.416-1.363.465-2.427.048-1.067.06-1.407.06-4.123s-.012-3.056-.06-4.123c-.05-1.064-.218-1.79-.465-2.427a4.902 4.902 0 00-1.153-1.772A4.902 4.902 0 0016.55.525C15.913.278 15.187.109 14.123.06 13.056.012 12.716 0 10 0zm0 1.802c2.67 0 2.987.01 4.041.058.975.045 1.504.207 1.857.344.467.182.8.398 1.15.748.35.35.566.683.748 1.15.137.353.3.882.344 1.857.048 1.054.058 1.37.058 4.041s-.01 2.987-.058 4.041c-.045.975-.207 1.504-.344 1.857-.182.467-.398.8-.748 1.15-.35.35-.683.566-1.15.748-.353.137-.882.3-1.857.344-1.054.048-1.37.058-4.041.058s-2.987-.01-4.041-.058c-.975-.045-1.504-.207-1.857-.344a3.097 3.097 0 01-1.15-.748 3.097 3.097 0 01-.748-1.15c-.137-.353-.3-.882-.344-1.857-.048-1.054-.058-1.37-.058-4.041s.01-2.987.058-4.041c.045-.975.207-1.504.344-1.857.182-.467.398-.8.748-1.15.35-.35.683-.566 1.15-.748.353-.137.882-.3 1.857-.344 1.054-.048 1.37-.058 4.041-.058z"/>
+                                <path d="M10 13.333a3.333 3.333 0 110-6.666 3.333 3.333 0 010 6.666zm0-8.468a5.135 5.135 0 100 10.27 5.135 5.135 0 000-10.27zM16.538 4.662a1.2 1.2 0 11-2.4 0 1.2 1.2 0 012.4 0z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M20 10c0-5.523-4.477-10-10-10S0 4.477 0 10c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V10h2.54V7.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V10h2.773l-.443 2.89h-2.33v6.988C16.343 19.128 20 14.991 20 10z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M18.52 0H1.476C.66 0 0 .645 0 1.44v17.12C0 19.355.66 20 1.476 20h17.044c.815 0 1.48-.645 1.48-1.44V1.44C20 .645 19.335 0 18.52 0zM5.933 17.043H2.966V7.498h2.967v9.545zM4.45 6.195a1.718 1.718 0 110-3.436 1.718 1.718 0 010 3.436zm12.593 10.848h-2.966v-4.64c0-1.107-.02-2.53-1.541-2.53-1.543 0-1.78 1.204-1.78 2.449v4.721H8.29V7.498h2.845v1.305h.04c.396-.75 1.363-1.54 2.806-1.54 3.001 0 3.556 1.975 3.556 4.546v5.234z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Leven6. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="backend-integration.js"></script>
+</body>
+</html>

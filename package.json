@@ -1,0 +1,8 @@
+{
+  "name": "leven6-backend",
+  "version": "1.0.0",
+  "description": "Leven6 Creative Agency — Netlify Email Functions",
+  "dependencies": {
+    "nodemailer": "^6.9.13"
+  }
+}
